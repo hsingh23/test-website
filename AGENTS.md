@@ -64,14 +64,10 @@ Coupling points to know: the JS selects by class/id (`#contactForm`,
   deliberately.
 - **Icons are CDN-loaded** (Font Awesome 6.0.0-beta3 via cdnjs); offline previews
   show plain squares.
-- **Copy contains artifacts**: `[3]`/`[7]` citation markers from AI-generated
-  draft text, a malformed Instagram href (`https="..."`, broken quotes) in two
-  places, placeholder phone numbers marked "(Example)". Clean before treating
-  contact details as real.
-- **`#rooms` anchor does not exist** — the dorms CTA "Explore Rooms" button
-  links to it; smooth-scroll code silently ignores missing targets.
-- **Contact form is a stub** — `alert()` only; wiring a backend means new
-  architecture (decision needed).
+- **The email address is a placeholder** marked "(Example)". Confirm it before
+  treating contact details as real.
+- **Contact form is a stub** — `alert()` only, and it says the message was not
+  sent; wiring a backend means new architecture (decision needed).
 - History was rewritten (messages only) on 2026-09-08; old hashes found in older
   clones/PRs will not resolve. Backup branch: `backup/pre-docs-20260908`.
 
@@ -80,7 +76,7 @@ Coupling points to know: the JS selects by class/id (`#contactForm`,
 1. Serve the directory and load the page — check console for JS errors.
 2. Exercise: mobile-width window → hamburger opens/closes `nav-links`; scroll
    past 50px → navbar gains background; every nav anchor scrolls to its section;
-   footer year is current; form submit shows alert and resets.
+   footer year is current; form submit shows the "not sent" alert.
 3. Resize through 992px / 768px / 576px breakpoints.
 4. `git status --porcelain` — only intended files changed; nothing in `.idx/`
    or `.vscode/` unless the change is explicitly workspace-related.
